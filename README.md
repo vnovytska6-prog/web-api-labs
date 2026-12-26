@@ -19,7 +19,6 @@ Features
 - Error handling for login and registration
 - Responsive interface built with React and Material UI
 
-
 <img width="1896" height="805" alt="image" src="https://github.com/user-attachments/assets/6754f6c5-35e2-4798-afc8-8631e6f079d0" />
 
 Technologies Used
