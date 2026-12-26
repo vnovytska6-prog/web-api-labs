@@ -1,55 +1,80 @@
+
 import express from 'express';
 import Task from './taskModel';
 import asyncHandler from 'express-async-handler';
 
-const router = express.Router(); // eslint-disable-line
+const router = express.Router(); 
 
-// Get all tasks
-router.get('/', async (req, res) => {
-    const tasks = await Task.find().populate('userId', 'username');
-    res.status(200).json(tasks);
-});
+// Get tasks 
+router.get('/', asyncHandler(async (req, res) => {
+    console.log('LOGGED IN USER ID:', req.user._id);
 
-// Get a user's tasks
-router.get('/user/:uid', async (req, res) => {
     const tasks = await Task.find({
-        userId: `${req.params.uid}`
+        userId: req.user._id
     });
 
-    res.status(200).json(tasks);
-});
+    console.log('TASKS FOUND:', tasks.length);
 
-// Create a task
+    res.status(200).json(tasks);
+}));
+
+// POST
 router.post('/', asyncHandler(async (req, res) => {
-    const task = await Task(req.body).save();
+    const newTask = {
+        ...req.body,
+        userId: req.user._id
+    };
+
+    const task = await Task(newTask).save();
+
     res.status(201).json(task);
 }));
 
+// PUT 
+router.put('/:id', asyncHandler(async (req, res) => {
+    const updates = { ...req.body };
 
-// Update Task
-router.put('/:id', async (req, res) => {
-    if (req.body._id) delete req.body._id;
-    const result = await Task.updateOne({
-        _id: req.params.id,
-    }, req.body);
+    delete updates._id;
+    delete updates.userId;
+
+    const result = await Task.updateOne(
+        {
+            _id: req.params.id,
+            userId: req.user._id
+        },
+        {
+            $set: updates
+        }
+    );
+
     if (result.matchedCount) {
-        res.status(200).json({ code:200, msg: 'Task Updated Successfully' });
+        res.status(200).json({
+            code: 200,
+            msg: 'Task Updated Successfully'
+        });
     } else {
-        res.status(404).json({ code: 404, msg: 'Unable to find Task' });
+        res.status(404).json({
+            code: 404,
+            msg: 'Unable to find Task'
+        });
     }
-});
+}));
 
-// delete Task
-router.delete('/:id', async (req, res) => {
+// DELETE
+router.delete('/:id', asyncHandler(async (req, res) => {
     const result = await Task.deleteOne({
         _id: req.params.id,
+        userId: req.user._id
     });
+
     if (result.deletedCount) {
-        res.status(204).json();
+        res.status(204).end();
     } else {
-       res.status(404).json({ code: 404, msg: 'Unable to find Task' });
+        res.status(404).json({
+            code: 404,
+            msg: 'Unable to find Task'
+        });
     }
-});
+}));
 
 export default router;
-

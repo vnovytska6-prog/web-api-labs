@@ -43,10 +43,11 @@ const AuthContextProvider = (props) => {
   const signout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('username');
+
     setAuthToken(null);
     setIsAuthenticated(false);
     setUserName('');
-  };
+};
 
   return (
     <AuthContext.Provider
