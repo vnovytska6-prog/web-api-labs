@@ -1,105 +1,20 @@
-import './App.css';
-import Task from './components/Task';
-import React, { useState, useEffect } from 'react';
-import AddTaskForm from './components/Form';
-import Typography from '@mui/material/Typography';
+import { BrowserRouter, Route, Routes, Navigate } from 'react-router';
+
+import LoginPage from './pages/loginPage';
+import SignUpPage from './pages/signupPage';
+import TasksPage from './pages/tasksPage';
+import StartPage from './pages/startPage';
+import ProfilePage from './pages/profilePage';
+
 import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import {
-  getTasks,
-  addTask,
-  deleteTask,
-  updateTask
-} from './api/tasky-api';
+import Typography from '@mui/material/Typography';
 
-function App() {
+import './App.css';
 
-  // Tasks are now loaded from MongoDB
-  const [taskState, setTaskState] = useState({ tasks: [] });
-
-  useEffect(() => {
-    getTasks().then(tasks => {
-      setTaskState({ tasks: tasks });
-    });
-  }, []);
-
- const [formState, setFormState] = useState({
-  title: "",
-  description: "",
-  deadline: "",
-  priority: "Medium"
-});
-
-  // Mark a task as completed
-  const doneHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-
-    tasks[taskIndex] = {
-      ...tasks[taskIndex],
-      done: !tasks[taskIndex].done
-    };
-
-    updateTask(tasks[taskIndex]);
-    setTaskState({ tasks });
-  };
-
-  // Delete a task
-  const deleteHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-
-    const id = tasks[taskIndex]._id;
-
-    tasks.splice(taskIndex, 1);
-
-    deleteTask(id);
-    setTaskState({ tasks });
-  };
-
-  // Handle changes in the form
-  const formChangeHandler = (event) => {
-    let form = { ...formState };
-
-    switch (event.target.name) {
-      case "title":
-        form.title = event.target.value;
-        break;
-
-      case "description":
-        form.description = event.target.value;
-        break;
-
-      case "deadline":
-        form.deadline = event.target.value;
-        break;
-
-      case "priority":
-      case "priorityLevel":
-        form.priority = event.target.value;
-        break;
-
-      default:
-        form = formState;
-    }
-
-    setFormState(form);
-  };
-
-  // Create a new task
-  const formSubmitHandler = async (event) => {
-    event.preventDefault();
-
-    const tasks = [...taskState.tasks];
-    const form = { ...formState };
-
-    const newTask = await addTask(form);
-
-    tasks.push(newTask);
-    setTaskState({ tasks });
-  };
-
+const App = () => {
   return (
-    <div className="container">
-
+    <BrowserRouter>
+      {/* App Header */}
       <Container component="main">
         <Typography
           component="h1"
@@ -119,54 +34,17 @@ function App() {
         </Typography>
       </Container>
 
-      <Container maxWidth="lg" component="main">
-        <Grid
-          container
-          spacing={5}
-          sx={{
-            justifyContent: "center"
-          }}
-        >
-          {taskState.tasks.map((task, index) => (
-            <Task
-              key={task._id}
-              title={task.title}
-              description={task.description}
-              deadline={task.deadline}
-              priority={task.priority}
-              priorityLevel={task.priority}
-              done={task.done}
-              markDone={() => doneHandler(index)}
-              deleteTask={() => deleteHandler(index)}
-            />
-          ))}
-        </Grid>
-      </Container>
-
-      <Container
-        component="footer"
-        sx={{
-          borderTop: (theme) =>
-            `1px solid ${theme.palette.divider}`,
-          my: 6,
-          py: 6
-        }}
-      >
-        <Grid
-          container
-          sx={{
-            justifyContent: "center"
-          }}
-        >
-          <AddTaskForm
-            submit={formSubmitHandler}
-            change={formChangeHandler}
-          />
-        </Grid>
-      </Container>
-
-    </div>
+      {/* Pages */}
+      <Routes>
+        <Route path="/" element={<StartPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
+        <Route path="/tasks" element={<TasksPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </BrowserRouter>
   );
-}
+};
 
 export default App;
