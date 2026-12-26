@@ -12,32 +12,14 @@ import ProtectedRoutes from './protectedRoutes';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
+import Header from './components/SiteHeader';
 import './App.css';
 
 const App = () => {
   return (
     <BrowserRouter>
       <AuthContextProvider>
-
-        {/* App Header */}
-        <Container component="main">
-          <Typography
-            component="h1"
-            variant="h2"
-            align="center"
-            gutterBottom
-            sx={{
-              backgroundColor: '#ba68c8',
-              textAlign: 'center',
-              color: 'white',
-              padding: '20px',
-              margin: '20px 0 40px 0',
-              borderRadius: '4px'
-            }}
-          >
-            Tasky
-          </Typography>
-        </Container>
+        <Header/>
 
         {/* App Routes */}
         <Routes>
