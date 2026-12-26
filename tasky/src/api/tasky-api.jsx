@@ -70,34 +70,77 @@ export const updateTask = async (data) => {
 };
 
 
-// Login existing user
-export const login = async (username, password) => {
-    const response = await fetch('http://localhost:8080/api/users', {
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        method: 'post',
-        body: JSON.stringify({
-            username: username,
-            password: password
-        })
-    });
+// Read response and show errors returned by Express API
+const readAuthResponse = async (response) => {
+  const text = await response.text();
 
-    return response.json();
+  let result;
+
+  try {
+    result = JSON.parse(text);
+  } catch {
+    result = { message: text };
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      result.message ||
+      result.error ||
+      result.msg ||
+      `API error: ${response.status}`
+    );
+  }
+
+  return result;
 };
 
-// Register new user
-export const signup = async (username, password) => {
-    const response = await fetch('http://localhost:8080/api/users?action=register', {
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        method: 'post',
-        body: JSON.stringify({
-            username: username,
-            password: password
-        })
-    });
+// Login
+export const login = async (username, password) => {
+  const response = await fetch('http://localhost:8080/api/users', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ username, password })
+  });
 
-    return response.json();
+  const result = await readAuthResponse(response);
+
+  if (!result.token) {
+    throw new Error(
+      result.message ||
+      result.error ||
+      result.msg ||
+      'Login failed. Please check your username and password.'
+    );
+  }
+
+  return result;
+};
+
+// Signup
+export const signup = async (username, password) => {
+  const response = await fetch(
+    'http://localhost:8080/api/users?action=register',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ username, password })
+    }
+  );
+
+  const result = await readAuthResponse(response);
+
+  if (result.success === false) {
+    throw new Error(
+      result.message ||
+      result.error ||
+      result.msg ||
+      'Registration failed.'
+    );
+  }
+
+  return result;
 };

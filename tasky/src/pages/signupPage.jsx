@@ -52,9 +52,9 @@ const SignUpPage = () => {
         setError('Registration failed. Username may already exist.');
       }
     } catch (err) {
-      console.error(err);
-      setError('Unable to register. Please try again.');
-    }
+  console.error(err);
+  setError(err.message || 'Unable to register.');
+}
   };
 
   if (registered) {
