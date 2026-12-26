@@ -25,7 +25,11 @@ Features
 Technologies Used
 
 Frontend: React, Vite, Material UI, React Router
+
 Backend: Node.js, Express.js
+
 Database: MongoDB, Mongoose
+
 Authentication: JWT, bcrypt
+
 Tools: VS Code, Postman, Git and GitHub
