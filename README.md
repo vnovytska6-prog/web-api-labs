@@ -3,8 +3,6 @@
 This repository contains my practical lab work for the Web App Development 2 module
 <img width="1105" height="415" alt="image" src="https://github.com/user-attachments/assets/639e8988-4dfc-4eea-b7c7-a01ddb406dae" />
 
-<img width="1896" height="805" alt="image" src="https://github.com/user-attachments/assets/6754f6c5-35e2-4798-afc8-8631e6f079d0" />
-
 About the Project
 Tasky is a full-stack task management application developed using the MERN stack (MongoDB, Express.js, React and Node.js)
 
@@ -20,6 +18,9 @@ Features
 - MongoDB database integration using Mongoose
 - Error handling for login and registration
 - Responsive interface built with React and Material UI
+
+
+<img width="1896" height="805" alt="image" src="https://github.com/user-attachments/assets/6754f6c5-35e2-4798-afc8-8631e6f079d0" />
 
 Technologies Used
 
